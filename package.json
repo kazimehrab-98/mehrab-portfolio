@@ -1,0 +1,34 @@
+{
+  "name": "mehrab-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@calcom/embed-react": "^1.5.3",
+    "@hookform/resolvers": "^5.2.2",
+    "@upstash/ratelimit": "^2.0.6",
+    "@upstash/redis": "^1.35.0",
+    "mermaid": "^11.12.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.65.0",
+    "resend": "^6.1.0",
+    "server-only": "^0.0.1",
+    "sonner": "^2.0.7",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.9.3"
+  }
+}
