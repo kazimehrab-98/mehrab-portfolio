@@ -253,7 +253,8 @@ async function fetchViaRest(login: string): Promise<GithubActivity> {
     .then((r) => (r.ok ? (r.json() as Promise<RestRepo[]>) : []))
     .catch(() => [] as RestRepo[]);
 
-  if (!events.length && !repos.length) throw new Error("GitHub REST returned no data");
+  if (!events.length && !repos.length)
+    throw new Error("GitHub REST returned no data (likely rate-limited; set GITHUB_TOKEN in .env.local)");
 
   const window = emptyWindow();
   const idx = new Map(window.map((d, i) => [d.date, i]));
@@ -310,12 +311,13 @@ export async function getGithubActivity(login: string = site.githubUsername): Pr
   try {
     if (token) return await fetchViaGraphQL(login, token);
   } catch (err) {
-    console.error("[github] GraphQL failed, falling back to REST:", err);
+    console.warn("[github] GraphQL failed, falling back to REST:", err instanceof Error ? err.message : err);
   }
   try {
     return await fetchViaRest(login);
   } catch (err) {
-    console.error("[github] REST fallback failed:", err);
+    // warn (not error): the page renders an "unavailable" state, so this shouldn't trip the dev error overlay
+    console.warn("[github] REST fallback failed:", err instanceof Error ? err.message : err);
   }
   const days = emptyWindow();
   return {

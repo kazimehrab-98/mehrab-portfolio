@@ -19,6 +19,11 @@ export function Footer() {
             </a>
           </li>
           <li>
+            <a className="hover:text-fg" href={site.links.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
+          </li>
+          <li>
             <a className="hover:text-fg" href={`mailto:${site.links.email}`}>
               Email
             </a>
