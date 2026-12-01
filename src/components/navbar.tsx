@@ -4,6 +4,7 @@ import { MobileMenu } from "./mobile-menu";
 
 const nav = [
   { href: "/#projects", label: "Case Studies" },
+  { href: "/#languages", label: "Languages" },
   { href: "/#stack", label: "Stack" },
   { href: "/#activity", label: "Activity" },
   { href: "/#contact", label: "Contact" },

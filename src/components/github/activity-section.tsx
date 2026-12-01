@@ -54,32 +54,6 @@ export async function ActivitySection() {
 
           <div className="grid gap-5 md:grid-cols-2">
             <Card>
-              <h3 className="font-semibold">Top languages</h3>
-              {data.languages.length ? (
-                <>
-                  <div className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
-                    {data.languages.map((l) => (
-                      <span key={l.name} style={{ width: `${l.percent}%`, background: l.color }} />
-                    ))}
-                  </div>
-                  <ul className="mt-4 space-y-2 text-sm">
-                    {data.languages.map((l) => (
-                      <li key={l.name} className="flex items-center justify-between gap-2">
-                        <span className="flex items-center gap-2">
-                          <span className="size-2.5 rounded-full" style={{ background: l.color }} aria-hidden />
-                          {l.name}
-                        </span>
-                        <span className="tabular-nums text-muted">{l.percent.toFixed(1)}%</span>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <p className="mt-3 text-sm text-muted">No language data yet.</p>
-              )}
-            </Card>
-
-            <Card>
               <h3 className="font-semibold">Recent activity</h3>
               {data.recent.length ? (
                 <ul className="mt-4 space-y-3 text-sm">

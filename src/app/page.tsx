@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/hero";
 import { ProjectsGrid } from "@/components/sections/projects-grid";
 import { SkillMatrix } from "@/components/sections/skill-matrix";
 import { ActivitySection } from "@/components/github/activity-section";
+import { LanguagesSection } from "@/components/github/languages-section";
 import { ContactSection } from "@/components/contact/contact-section";
 
 // ISR: regenerate at most every 6 hours so GitHub data stays fresh without hitting rate limits.
@@ -12,6 +13,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <LanguagesSection />
       <ProjectsGrid />
       <SkillMatrix />
       <ActivitySection />
