@@ -1,35 +1,43 @@
 import { site } from "@/content/site";
+import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>
-          © {new Date().getFullYear()} {site.name}. Built with Next.js, TypeScript & Tailwind CSS.
-        </p>
-        <ul className="flex gap-4">
-          <li>
-            <a className="hover:text-fg" href={site.links.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a className="hover:text-fg" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a className="hover:text-fg" href={site.links.facebook} target="_blank" rel="noopener noreferrer">
-              Facebook
-            </a>
-          </li>
-          <li>
-            <a className="hover:text-fg" href={`mailto:${site.links.email}`}>
-              Email
-            </a>
-          </li>
-        </ul>
-      </div>
-    </footer>
+    <MeadowRiseFooter
+      name={site.name}
+      brandHref="#main"
+      heading="Build something *meaningful*\ntogether."
+      subheading="Have an idea or a role in mind? I’d love to hear from you."
+      cta={{ label: "Let’s talk", href: "#contact" }}
+      tagline={site.role}
+      newsletter={false}
+      columns={[
+        {
+          title: "Explore",
+          links: [
+            { label: "Home", href: "#main" },
+            { label: "Projects", href: "#projects" },
+            { label: "Tech stack", href: "#stack" },
+            { label: "GitHub activity", href: "#activity" },
+          ],
+        },
+        {
+          title: "Connect",
+          links: [
+            { label: "Contact", href: "#contact" },
+            { label: "Email", href: `mailto:${site.links.email}` },
+            { label: "Resume", href: site.links.resume },
+          ],
+        },
+      ]}
+      socials={[
+        { icon: "linkedin", href: site.links.linkedin },
+        { icon: "facebook", href: site.links.facebook },
+      ]}
+      legal={[]}
+      copyright={`© ${new Date().getFullYear()} ${site.name}. All rights reserved.`}
+      preset="meadow"
+      mist={0.35}
+    />
   );
 }
