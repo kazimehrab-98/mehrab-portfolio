@@ -607,8 +607,7 @@ export interface MrfHeadingWord {
 /** "Take the *first step*
 with X today." â†’ lines of words, accent marked. */
 export function mrfParseHeading(src: string) {
-  return src.split("
-").map((line) => {
+  return src.split("\n").map((line) => {
     const words = [] as MrfHeadingWord[]
     line.split("*").forEach((seg, k) => {
       for (const w of seg.split(/\s+/)) if (w) words.push({ text: w, accent: k % 2 === 1 })
@@ -1760,8 +1759,7 @@ export default function MeadowRiseFooter({
 
   const year = new Date().getFullYear()
   const line = copyright ?? "Â© " + year + " " + name + ". All rights reserved."
-  const lines = mrfParseHeading(heading ?? "Take the *first step*
-with " + name + " today.")
+  const lines = mrfParseHeading(heading ?? "Take the *first step*\nwith " + name + " today.")
   let wordIndex = 0
   const flowers = React.useMemo(() => (botanicals ? mrfBotany(seed, 9) : []), [botanicals, seed])
   const navCount = columns.length + (socials.length ? 1 : 0)
