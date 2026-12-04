@@ -32,6 +32,7 @@ export function Footer() {
       ]}
       socials={[
         { icon: "linkedin", href: site.links.linkedin },
+        { icon: "github", href: site.links.github },
         { icon: "facebook", href: site.links.facebook },
       ]}
       legal={[]}

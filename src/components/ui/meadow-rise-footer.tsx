@@ -63,7 +63,7 @@ export interface MeadowColumn {
   links: MeadowLink[]
 }
 
-export type MeadowSocialIcon = "linkedin" | "instagram" | "facebook" | "x" | "youtube"
+export type MeadowSocialIcon = "linkedin" | "github" | "instagram" | "facebook" | "x" | "youtube"
 
 export interface MeadowSocial {
   icon: MeadowSocialIcon
@@ -243,6 +243,7 @@ const DEFAULT_LEGAL: MeadowLink[] = [{ label: "Privacy Policy" }, { label: "Term
 
 interface MeadowSocialNameMap {
   linkedin: string
+  github: string
   instagram: string
   facebook: string
   x: string
@@ -251,6 +252,7 @@ interface MeadowSocialNameMap {
 
 const SOCIAL_NAMES: MeadowSocialNameMap = {
   linkedin: "LinkedIn",
+  github: "GitHub",
   instagram: "Instagram",
   facebook: "Facebook",
   x: "X",
@@ -760,6 +762,12 @@ const SOCIAL_ICONS = {
     <path
       fill="currentColor"
       d="M5 3.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.2 9.4h3.6V20.6H3.2V9.4Zm5.9 0h3.45v1.53h.05c.48-.9 1.66-1.85 3.41-1.85 3.65 0 4.32 2.4 4.32 5.52v6H16.7v-5.32c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.81v5.41H9.1V9.4Z"
+    />
+  ),
+  github: (
+    <path
+      fill="currentColor"
+      d="M12 2.5a9.5 9.5 0 0 0-3 18.51c.48.09.65-.2.65-.46v-1.8c-2.65.58-3.2-1.12-3.2-1.12-.44-1.1-1.06-1.4-1.06-1.4-.87-.59.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.89.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9.05 9.05 0 0 1 4.77 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.09 2.52.61.66.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.77v2.63c0 .26.17.55.66.46A9.5 9.5 0 0 0 12 2.5Z"
     />
   ),
   instagram: (
