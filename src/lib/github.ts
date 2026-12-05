@@ -16,6 +16,16 @@ export type ActivityItem = {
   state?: string;
 };
 
+export type RepoSummary = {
+  name: string;
+  url: string;
+  description: string | null;
+  language: string | null;
+  languageColor: string;
+  stars: number;
+  pushedAt: string;
+};
+
 export type GithubActivity = {
   source: "graphql" | "rest" | "unavailable";
   login: string;
@@ -30,6 +40,7 @@ export type GithubActivity = {
     longestStreak: number;
   };
   languages: LanguageShare[];
+  repos: RepoSummary[];
   recent: ActivityItem[];
   fetchedAt: string;
 };
@@ -105,6 +116,8 @@ const QUERY = /* GraphQL */ `
           url
           pushedAt
           description
+          stargazerCount
+          primaryLanguage { name color }
           languages(first: 6, orderBy: { field: SIZE, direction: DESC }) {
             edges { size node { name color } }
           }
@@ -132,6 +145,8 @@ type GraphQLResponse = {
           url: string;
           pushedAt: string;
           description: string | null;
+          stargazerCount: number;
+          primaryLanguage: { name: string; color: string | null } | null;
           languages: { edges: { size: number; node: { name: string; color: string | null } }[] };
         }[];
       };
@@ -203,6 +218,15 @@ async function fetchViaGraphQL(login: string, token: string): Promise<GithubActi
       reviews: c.totalPullRequestReviewContributions,
     },
     languages: toLanguageShares(sizes),
+    repos: user.repositories.nodes.map((r) => ({
+      name: r.nameWithOwner.split("/")[1] ?? r.nameWithOwner,
+      url: r.url,
+      description: r.description,
+      language: r.primaryLanguage?.name ?? null,
+      languageColor: r.primaryLanguage?.color ?? fallbackColor,
+      stars: r.stargazerCount,
+      pushedAt: r.pushedAt,
+    })),
     recent,
     fetchedAt: new Date().toISOString(),
   };
@@ -223,7 +247,17 @@ type RestEvent = {
     pull_request?: { title: string; html_url: string; state: string; merged?: boolean };
   };
 };
-type RestRepo = { full_name: string; language: string | null; size: number; fork: boolean };
+type RestRepo = {
+  name: string;
+  full_name: string;
+  html_url: string;
+  description: string | null;
+  language: string | null;
+  size: number;
+  fork: boolean;
+  stargazers_count: number;
+  pushed_at: string;
+};
 
 // A small subset of GitHub's linguist colors for the REST fallback (GraphQL returns real colors).
 const LANG_COLORS: Record<string, string> = {
@@ -300,6 +334,17 @@ async function fetchViaRest(login: string): Promise<GithubActivity> {
     days: window,
     totals: { ...summarize(window), commits, pullRequests, reviews },
     languages: toLanguageShares(sizes),
+    repos: repos
+      .filter((r) => !r.fork)
+      .map((r) => ({
+        name: r.name,
+        url: r.html_url,
+        description: r.description,
+        language: r.language,
+        languageColor: (r.language && LANG_COLORS[r.language]) || fallbackColor,
+        stars: r.stargazers_count,
+        pushedAt: r.pushed_at,
+      })),
     recent,
     fetchedAt: new Date().toISOString(),
   };
@@ -326,6 +371,7 @@ export async function getGithubActivity(login: string = site.githubUsername): Pr
     days,
     totals: { ...summarize(days), commits: 0, pullRequests: 0, reviews: 0 },
     languages: [],
+    repos: [],
     recent: [],
     fetchedAt: new Date().toISOString(),
   };

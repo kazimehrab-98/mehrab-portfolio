@@ -12,6 +12,19 @@ export async function LanguagesSection() {
       title="Languages I work with"
       description="A breakdown of the languages used across my public, non-fork GitHub repositories."
     >
+      <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {[
+          { label: "Public repos", value: data.repos.length },
+          { label: "Languages", value: data.languages.length },
+          { label: "Commits · 90d", value: data.totals.commits },
+          { label: "Active days · 90d", value: data.totals.activeDays },
+        ].map((stat) => (
+          <Card key={stat.label}>
+            <p className="font-mono text-2xl font-semibold tabular-nums">{stat.value}</p>
+            <p className="mt-1 text-xs text-muted">{stat.label}</p>
+          </Card>
+        ))}
+      </div>
       <Card>
         {data.languages.length ? (
           <>
@@ -55,6 +68,33 @@ export async function LanguagesSection() {
           </a>
         </p>
       </Card>
+      {data.repos.length ? (
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {data.repos.map((repo) => (
+            <li key={repo.url}>
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block h-full rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent"
+              >
+                <p className="font-mono text-sm font-medium text-accent">{repo.name}</p>
+                <p className="mt-2 text-sm text-muted">{repo.description ?? "No description yet."}</p>
+                <p className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted">
+                  {repo.language ? (
+                    <span className="flex items-center gap-1.5">
+                      <span className="size-2.5 rounded-full" style={{ backgroundColor: repo.languageColor }} aria-hidden="true" />
+                      {repo.language}
+                    </span>
+                  ) : null}
+                  <span>★ {repo.stars}</span>
+                  <span>Updated {new Date(repo.pushedAt).toLocaleDateString("en", { month: "short", year: "numeric" })}</span>
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </Section>
   );
 }
