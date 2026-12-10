@@ -39,6 +39,7 @@ export function Footer() {
       copyright={`© ${new Date().getFullYear()} ${site.name}. All rights reserved.`}
       preset="meadow"
       mist={0.35}
+      botanicals={false}
     />
   );
 }
