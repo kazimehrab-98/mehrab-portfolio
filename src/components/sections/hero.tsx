@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 import { LinkButton } from "@/components/ui/button";
 import { monthsSince } from "@/lib/utils";
 
-const coreStack = ["TypeScript", "React / Next.js", "Node.js / NestJS", "PostgreSQL / Redis"];
+const coreStack = ["TypeScript", "React / Next.js", "Node.js / NestJS", "PostgreSQL / Redis", "MySQL / MongoDB"];
 
 export function Hero() {
   const months = monthsSince(site.buildingSince);

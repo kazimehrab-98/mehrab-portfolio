@@ -6,7 +6,7 @@ export const site = {
   name: "Mehrab Hossain",
   role: "Full-Stack Software Engineer",
   tagline:
-    "I design and ship end-to-end products with TypeScript — from React/Next.js interfaces to NestJS APIs backed by PostgreSQL and Redis.",
+    "I design and ship end-to-end products with TypeScript — from React/Next.js interfaces to NestJS APIs backed by PostgreSQL, MySQL, MongoDB, and Redis.",
   location: "Bangladesh", // TODO: confirm (and add "open to remote" etc. if relevant)
   buildingSince: "2026-01-01",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
