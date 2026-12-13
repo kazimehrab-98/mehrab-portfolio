@@ -27,6 +27,7 @@ export function ContactSection() {
               <CopyButton label="GitHub" value={site.links.github} />
               <CopyButton label="LinkedIn" value={site.links.linkedin} />
               <CopyButton label="Facebook" value={site.links.facebook} />
+              <CopyButton label="Instagram" value={site.links.instagram} />
             </div>
             <a
               href={site.links.resume}

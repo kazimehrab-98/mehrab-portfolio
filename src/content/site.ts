@@ -15,6 +15,7 @@ export const site = {
     email: "you@example.com", // TODO
     github: "https://github.com/kazimehrab-98",
     facebook: "https://www.facebook.com/kazimehrab.hossain.98",
+    instagram: "https://www.instagram.com/kazimehrabhossain.011/",
     linkedin: "https://www.linkedin.com/in/kazi-mehrab-hossain-048867377/",
     resume: "/resume.pdf", // TODO: drop your PDF into /public/resume.pdf
   },

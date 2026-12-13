@@ -34,6 +34,7 @@ export function Footer() {
         { icon: "linkedin", href: site.links.linkedin },
         { icon: "github", href: site.links.github },
         { icon: "facebook", href: site.links.facebook },
+        { icon: "instagram", href: site.links.instagram },
       ]}
       legal={[]}
       copyright={`© ${new Date().getFullYear()} ${site.name}. All rights reserved.`}
