@@ -2,14 +2,39 @@ import Link from "next/link";
 import { projects } from "@/content/projects";
 import { Badge, Section } from "@/components/ui/primitives";
 
+const liveProjects = [
+  { name: "Alhamra", url: "https://alhamra.oddbirds.dev/" },
+  { name: "Jalish", url: "https://jalish.platiroll.com/" },
+];
+
 export function ProjectsGrid() {
   return (
     <Section
       id="projects"
       eyebrow="Projects"
       title="Selected projects"
-      description="Explore the technologies, architecture, and engineering decisions behind each project."
+      description="Explore live projects and the engineering decisions behind selected case studies."
     >
+      <ul className="mb-8 grid gap-5 md:grid-cols-2">
+        {liveProjects.map((project) => (
+          <li key={project.url} className="overflow-hidden rounded-xl border border-border bg-surface">
+            <iframe
+              src={project.url}
+              title={`${project.name} website preview`}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="aspect-video w-full border-0 bg-surface-2"
+            />
+            <div className="flex items-center justify-between gap-4 p-5">
+              <h3 className="text-lg font-semibold">{project.name}</h3>
+              <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-accent hover:underline">
+                Visit website <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
       {/* On 2-column tablets, an odd last card spans the full row instead of leaving a gap. */}
       <ul className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 md:max-lg:[&>li:last-child:nth-child(odd)]:col-span-2">
         {projects.map((p) => (
