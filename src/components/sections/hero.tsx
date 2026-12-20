@@ -39,7 +39,7 @@ export function Hero() {
 
         <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
           <LinkButton href="#projects" className="px-5 py-3">
-            Explore System Case Studies →
+            Explore Projects →
           </LinkButton>
           <LinkButton href="#contact" variant="secondary" className="px-5 py-3">
             Schedule an Interview

@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { MobileMenu } from "./mobile-menu";
 
 const nav = [
-  { href: "/#projects", label: "Case Studies" },
+  { href: "/#projects", label: "Projects" },
   { href: "/#languages", label: "Languages" },
   { href: "/#stack", label: "Stack" },
   { href: "/#activity", label: "Activity" },

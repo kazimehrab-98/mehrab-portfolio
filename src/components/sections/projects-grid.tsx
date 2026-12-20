@@ -6,9 +6,9 @@ export function ProjectsGrid() {
   return (
     <Section
       id="projects"
-      eyebrow="Case studies"
-      title="Systems I've designed and shipped"
-      description="Each case study covers the architecture, the data model and the trade-offs behind it — not just screenshots."
+      eyebrow="Projects"
+      title="Selected projects"
+      description="Explore the technologies, architecture, and engineering decisions behind each project."
     >
       {/* On 2-column tablets, an odd last card spans the full row instead of leaving a gap. */}
       <ul className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 md:max-lg:[&>li:last-child:nth-child(odd)]:col-span-2">

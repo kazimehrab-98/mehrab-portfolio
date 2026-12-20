@@ -13,8 +13,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <LanguagesSection />
       <ProjectsGrid />
+      <LanguagesSection />
       <SkillMatrix />
       <ActivitySection />
       <ContactSection />
