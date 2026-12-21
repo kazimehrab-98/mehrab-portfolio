@@ -3,8 +3,8 @@ import { projects } from "@/content/projects";
 import { Badge, Section } from "@/components/ui/primitives";
 
 const liveProjects = [
-  { name: "Alhamra", url: "https://alhamra.oddbirds.dev/" },
-  { name: "Jalish", url: "https://jalish.platiroll.com/" },
+  { name: "Alhamra", url: "https://alhamra.oddbirds.dev/", embed: false },
+  { name: "Jalish", url: "https://jalish.platiroll.com/", embed: true },
 ];
 
 export function ProjectsGrid() {
@@ -18,13 +18,27 @@ export function ProjectsGrid() {
       <ul className="mb-8 grid gap-5 md:grid-cols-2">
         {liveProjects.map((project) => (
           <li key={project.url} className="overflow-hidden rounded-xl border border-border bg-surface">
-            <iframe
-              src={project.url}
-              title={`${project.name} website preview`}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="aspect-video w-full border-0 bg-surface-2"
-            />
+            {project.embed ? (
+              <iframe
+                src={project.url}
+                title={`${project.name} website preview`}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="aspect-video w-full border-0 bg-surface-2"
+              />
+            ) : (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${project.name} website (opens in a new tab)`}
+                className="group flex aspect-video w-full flex-col justify-between bg-gradient-to-br from-[#321a1d] via-[#562b2d] to-[#1c161a] p-7 text-[#f8eee3] sm:p-10"
+              >
+                <span className="text-xs font-medium uppercase tracking-[0.25em] text-[#ead1bb]">Selected project</span>
+                <span className="font-serif text-4xl tracking-tight sm:text-5xl">{project.name}</span>
+                <span className="text-sm text-[#ead1bb] group-hover:underline">Explore the website <span aria-hidden="true">↗</span></span>
+              </a>
+            )}
             <div className="flex items-center justify-between gap-4 p-5">
               <h3 className="text-lg font-semibold">{project.name}</h3>
               <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-accent hover:underline">
