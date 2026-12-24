@@ -20,7 +20,7 @@ export function ProjectsGrid() {
     >
       <ul className="mb-8 grid gap-5 md:grid-cols-2">
         {liveProjects.map((project) => (
-          <li key={project.url} className="overflow-hidden rounded-xl border border-border bg-surface">
+          <li key={project.url} className="overflow-hidden rounded-xl border border-border bg-surface transition-[border-color,box-shadow] duration-300 hover:border-accent focus-within:border-accent hover:shadow-lg motion-safe:transition-all motion-safe:hover:-translate-y-1">
             {project.embed ? (
               <iframe
                 src={project.url}
@@ -55,7 +55,7 @@ export function ProjectsGrid() {
       {/* On 2-column tablets, an odd last card spans the full row instead of leaving a gap. */}
       <ul className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 md:max-lg:[&>li:last-child:nth-child(odd)]:col-span-2">
         {projects.map((p) => (
-          <li key={p.slug} className="group relative flex flex-col rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent sm:p-6">
+          <li key={p.slug} className="group relative flex flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-300 hover:border-accent focus-within:border-accent hover:shadow-lg motion-safe:transition-all motion-safe:hover:-translate-y-1 sm:p-6">
             <div className="mb-3 flex items-center justify-between gap-2 text-xs text-muted">
               <span>{p.year}</span>
               {p.placeholder && <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-700 dark:text-amber-400">placeholder</span>}
@@ -74,7 +74,7 @@ export function ProjectsGrid() {
               ))}
             </ul>
             <p className="mt-5 text-sm font-medium text-accent">
-              Read case study <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              Read case study <span aria-hidden className="inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1">→</span>
             </p>
           </li>
         ))}

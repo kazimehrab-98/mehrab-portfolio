@@ -11,8 +11,10 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-40 h-96 bg-[radial-gradient(ellipse_at_center,var(--accent-soft),transparent_65%)] opacity-60"
+        className="pointer-events-none absolute inset-x-0 -top-40 h-96 bg-[radial-gradient(ellipse_at_center,var(--accent-soft),transparent_65%)] opacity-60 motion-safe:animate-[pulse_8s_ease-in-out_infinite]"
       />
+      <div aria-hidden className="pointer-events-none absolute right-[8%] top-20 hidden size-64 rounded-full border border-accent/10 lg:block" />
+      <div aria-hidden className="pointer-events-none absolute right-[12%] top-28 hidden size-48 rounded-full border border-accent/10 lg:block" />
       <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 md:pb-20 md:pt-20 lg:pb-24 lg:pt-28">
         <p className="mb-6 inline-flex items-center gap-2 rounded-2xl border border-border bg-surface px-3 py-1.5 text-xs text-muted sm:rounded-full">
           <span className="relative flex size-2 shrink-0">
@@ -31,7 +33,7 @@ export function Hero() {
 
         <ul aria-label="Core stack" className="mt-6 flex flex-wrap gap-2">
           {coreStack.map((s) => (
-            <li key={s} className="rounded-md border border-border bg-surface px-3 py-1 font-mono text-xs">
+            <li key={s} className="rounded-md border border-border bg-surface px-3 py-1 font-mono text-xs transition-colors hover:border-accent hover:text-accent">
               {s}
             </li>
           ))}
