@@ -3,6 +3,7 @@ import { projects } from "@/content/projects";
 import { Badge, Section } from "@/components/ui/primitives";
 
 const liveProjects = [
+  { name: "Roam Bengal", url: "https://roambengal.com/", embed: false },
   { name: "Alhamra", url: "https://alhamra.oddbirds.dev/", embed: false },
   { name: "Jalish", url: "https://jalish.platiroll.com/", embed: true },
   { name: "Platiroll", url: "https://platiroll.com/bn", embed: true },
