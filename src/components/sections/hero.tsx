@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { site } from "@/content/site";
 import { LinkButton } from "@/components/ui/button";
 import { monthsSince } from "@/lib/utils";
@@ -41,7 +42,7 @@ export function Hero() {
 
         <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
           <LinkButton href="#projects" className="px-5 py-3">
-            Explore Projects →
+            Explore Projects <ArrowRight size={16} className="inline-block" aria-hidden="true" />
           </LinkButton>
           <LinkButton href="#contact" variant="secondary" className="px-5 py-3">
             Schedule an Interview

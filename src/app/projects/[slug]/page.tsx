@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -157,7 +158,7 @@ export default async function ProjectPage({ params }: Props) {
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-12 lg:py-16">
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
         <Link href="/#projects" className="hover:text-fg">
-          ← All case studies
+          <ArrowLeft size={16} className="inline-block" aria-hidden="true" /> All case studies
         </Link>
       </nav>
 
@@ -188,7 +189,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap [&>*:only-child]:col-span-2">
           {project.links.live && (
             <LinkButton href={project.links.live} external>
-              Live demo ↗
+              Live demo <ArrowUpRight size={16} className="inline-block" aria-hidden="true" />
             </LinkButton>
           )}
           {project.links.repo && (
@@ -217,7 +218,7 @@ export default async function ProjectPage({ params }: Props) {
         </LinkButton>
         {next.slug !== project.slug && (
           <Link href={`/projects/${next.slug}`} className="text-sm text-muted hover:text-fg">
-            Next: <span className="font-medium text-fg">{next.title}</span> →
+            Next: <span className="font-medium text-fg">{next.title}</span> <ArrowRight size={16} className="inline-block" aria-hidden="true" />
           </Link>
         )}
       </footer>

@@ -1,3 +1,4 @@
+import { Star } from "lucide-react";
 import { getGithubActivity } from "@/lib/github";
 import { site } from "@/content/site";
 import { Card, Section } from "@/components/ui/primitives";
@@ -87,7 +88,7 @@ export async function LanguagesSection() {
                       {repo.language}
                     </span>
                   ) : null}
-                  <span>★ {repo.stars}</span>
+                  <span><Star size={14} className="inline-block" aria-hidden="true" /> {repo.stars}</span>
                   <span>Updated {new Date(repo.pushedAt).toLocaleDateString("en", { month: "short", year: "numeric" })}</span>
                 </p>
               </a>

@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { projects } from "@/content/projects";
 import { Badge, Section } from "@/components/ui/primitives";
@@ -39,13 +40,13 @@ export function ProjectsGrid() {
               >
                 <span className="text-xs font-medium uppercase tracking-[0.25em] text-[#ead1bb]">Selected project</span>
                 <span className="font-serif text-4xl tracking-tight sm:text-5xl">{project.name}</span>
-                <span className="text-sm text-[#ead1bb] group-hover:underline">Explore the website <span aria-hidden="true">↗</span></span>
+                <span className="text-sm text-[#ead1bb] group-hover:underline">Explore the website <ArrowUpRight size={16} className="inline-block" aria-hidden="true" /></span>
               </a>
             )}
             <div className="flex items-center justify-between gap-4 p-5">
               <h3 className="text-lg font-semibold">{project.name}</h3>
               <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-accent hover:underline">
-                Visit website <span aria-hidden="true">↗</span>
+                Visit website <ArrowUpRight size={16} className="inline-block" aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
@@ -74,7 +75,7 @@ export function ProjectsGrid() {
               ))}
             </ul>
             <p className="mt-5 text-sm font-medium text-accent">
-              Read case study <span aria-hidden className="inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1">→</span>
+              Read case study <ArrowRight size={16} aria-hidden="true" className="inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
             </p>
           </li>
         ))}

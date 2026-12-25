@@ -23,6 +23,7 @@
 // is fetched: faces come from the host page or the fallback stacks.
 
 import * as React from "react"
+import { ArrowUpRight, AtSign, Check, BriefcaseBusiness, Camera, Code2, LoaderCircle, Mail, Users, Video } from "lucide-react"
 
 export interface MeadowPalette {
   /** Sky at the top, and at the horizon. */
@@ -757,45 +758,7 @@ export function mrfBotany(seed: number, count: number) {
 }
 // #endregion
 
-const SOCIAL_ICONS = {
-  linkedin: (
-    <path
-      fill="currentColor"
-      d="M5 3.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.2 9.4h3.6V20.6H3.2V9.4Zm5.9 0h3.45v1.53h.05c.48-.9 1.66-1.85 3.41-1.85 3.65 0 4.32 2.4 4.32 5.52v6H16.7v-5.32c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.81v5.41H9.1V9.4Z"
-    />
-  ),
-  github: (
-    <path
-      fill="currentColor"
-      d="M12 2.5a9.5 9.5 0 0 0-3 18.51c.48.09.65-.2.65-.46v-1.8c-2.65.58-3.2-1.12-3.2-1.12-.44-1.1-1.06-1.4-1.06-1.4-.87-.59.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.89.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9.05 9.05 0 0 1 4.77 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.09 2.52.61.66.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.77v2.63c0 .26.17.55.66.46A9.5 9.5 0 0 0 12 2.5Z"
-    />
-  ),
-  instagram: (
-    <g fill="none" stroke="currentColor" strokeWidth="1.7">
-      <rect x="3.5" y="3.5" width="17" height="17" rx="4.8" />
-      <circle cx="12" cy="12" r="3.9" />
-      <circle cx="17.2" cy="6.8" r="0.4" fill="currentColor" />
-    </g>
-  ),
-  facebook: (
-    <path
-      fill="currentColor"
-      d="M13.6 21v-7.6h2.55l.4-3h-2.95V8.5c0-.86.25-1.45 1.48-1.45h1.57V4.36A21 21 0 0 0 14.36 4.2c-2.27 0-3.82 1.39-3.82 3.93v2.27H8v3h2.54V21h3.06Z"
-    />
-  ),
-  x: (
-    <path
-      fill="currentColor"
-      d="M17.2 3.75h2.9l-6.34 7.25 7.46 9.25h-5.84l-4.57-5.66-5.23 5.66H2.68l6.78-7.75L2.3 3.75h5.99l4.13 5.2 4.78-5.2Zm-1.02 14.84h1.6L7.39 5.32H5.66l10.52 13.27Z"
-    />
-  ),
-  youtube: (
-    <path
-      fill="currentColor"
-      d="M21.6 7.2a2.5 2.5 0 0 0-1.77-1.77C18.27 5 12 5 12 5s-6.27 0-7.83.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.77 1.77C5.73 19 12 19 12 19s6.27 0 7.83-.43a2.5 2.5 0 0 0 1.77-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"
-    />
-  ),
-}
+const SOCIAL_ICONS = { linkedin: BriefcaseBusiness, github: Code2, instagram: Camera, facebook: Users, x: AtSign, youtube: Video }
 
 function PetalMark() {
   return (
@@ -822,11 +785,7 @@ function PetalMark() {
 }
 
 function Arrow({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-      <path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
+  return <ArrowUpRight className={className} size={12} aria-hidden="true" />
 }
 
 const MRF_CSS = `
@@ -1151,9 +1110,7 @@ const MRF_CSS = `
 .mrf-form[data-state="sending"] .mrf-spin { opacity: 1; transform: none; }
 .mrf-form[data-state="done"] .mrf-check { opacity: 1; transform: none; }
 .mrf-form[data-state="done"] .mrf-send { cursor: default; transform: none; }
-.mrf-check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 500ms 150ms ease; }
-.mrf-form[data-state="done"] .mrf-check path { stroke-dashoffset: 0; }
-.mrf-msg {
+.mrf-form[data-state="done"] .mrf-msg {
   position: absolute;
   left: 0;
   top: calc(100% + 9px);
@@ -1869,10 +1826,7 @@ export default function MeadowRiseFooter({
                   <label className="mrf-sr" htmlFor={inputId}>
                     Email address
                   </label>
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                    <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M4.5 7.5l7.5 5.5 7.5-5.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                  </svg>
+                  <Mail size={15} aria-hidden="true" />
                   <input
                     id={inputId}
                     className="mrf-input"
@@ -1895,12 +1849,8 @@ export default function MeadowRiseFooter({
                   <button className="mrf-send" type="submit" aria-label={formState === "done" ? "Subscribed" : "Subscribe"}>
                     <Arrow className="mrf-a1" />
                     <Arrow className="mrf-a2" />
-                    <svg className="mrf-spin" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                      <path d="M8 2.2a5.8 5.8 0 1 1-5.6 4.3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                    </svg>
-                    <svg className="mrf-check" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                      <path d="M3.5 8.4l3 3 6-6.6" pathLength={1} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <LoaderCircle className="mrf-spin" size={13} aria-hidden="true" />
+                    <Check className="mrf-check" size={13} aria-hidden="true" />
                   </button>
                   <p id={inputId + "-msg"} className="mrf-msg" data-show={message ? "true" : "false"} aria-live="polite">
                     {message}
@@ -1937,9 +1887,7 @@ export default function MeadowRiseFooter({
                     {socials.map((s, i) => (
                       <li key={s.icon + i} className="mrf-r" style={{ "--d": 1400 + columns.length * 90 + i * 60 } as React.CSSProperties}>
                         <a className="mrf-icon" href={s.href || "#"} aria-label={s.label || SOCIAL_NAMES[s.icon]}>
-                          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-                            {SOCIAL_ICONS[s.icon]}
-                          </svg>
+                          {React.createElement(SOCIAL_ICONS[s.icon], { size: 17, "aria-hidden": true })}
                         </a>
                       </li>
                     ))}
