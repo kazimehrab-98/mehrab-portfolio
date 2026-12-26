@@ -30,11 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const methodColor: Record<Endpoint["method"], string> = {
-  GET: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
-  POST: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
-  PUT: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  PATCH: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
-  DELETE: "bg-red-500/15 text-red-700 dark:text-red-300",
+  GET: "bg-sky-500/15 text-sky-700",
+  POST: "bg-emerald-500/15 text-emerald-700",
+  PUT: "bg-amber-500/15 text-amber-700",
+  PATCH: "bg-violet-500/15 text-violet-700",
+  DELETE: "bg-red-500/15 text-red-700",
 };
 
 function Bullets({ items }: { items: string[] }) {
@@ -98,11 +98,11 @@ export default async function ProjectPage({ params }: Props) {
               {project.challenges.map((c) => (
                 <div key={c.challenge} className="grid gap-1 md:grid-cols-2 md:gap-6">
                   <dt className="text-sm font-medium">
-                    <span className="mr-2 font-mono text-xs text-red-600 dark:text-red-400">Problem</span>
+                    <span className="mr-2 font-mono text-xs text-red-600">Problem</span>
                     {c.challenge}
                   </dt>
                   <dd className="text-sm text-muted">
-                    <span className="mr-2 font-mono text-xs text-emerald-700 dark:text-emerald-400">Fix</span>
+                    <span className="mr-2 font-mono text-xs text-emerald-700">Fix</span>
                     {c.resolution}
                   </dd>
                 </div>
@@ -162,7 +162,7 @@ export default async function ProjectPage({ params }: Props) {
       </nav>
 
       {project.placeholder && (
-        <p role="note" className="mb-8 rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-300">
+        <p role="note" className="mb-8 rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800">
           <strong>Placeholder case study.</strong> Replace this content in{" "}
           <code className="font-mono">src/content/projects/{project.slug}.ts</code> with a real project, then remove{" "}
           <code className="font-mono">placeholder: true</code>.

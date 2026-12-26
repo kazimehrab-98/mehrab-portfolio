@@ -58,7 +58,7 @@ export function ProjectsGrid() {
           <li key={p.slug} className="group relative flex flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-300 hover:border-accent focus-within:border-accent hover:shadow-lg motion-safe:transition-all motion-safe:hover:-translate-y-1 sm:p-6">
             <div className="mb-3 flex items-center justify-between gap-2 text-xs text-muted">
               <span>{p.year}</span>
-              {p.placeholder && <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-700 dark:text-amber-400">placeholder</span>}
+              {p.placeholder && <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-700">placeholder</span>}
             </div>
             <h3 className="text-lg font-semibold">
               <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">

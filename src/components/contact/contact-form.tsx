@@ -18,7 +18,7 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
+        <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-red-600">
           {error}
         </p>
       )}

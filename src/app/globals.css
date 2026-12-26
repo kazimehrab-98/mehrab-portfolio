@@ -2,41 +2,21 @@
 
 /* Design tokens — light by default, dark via prefers-color-scheme. */
 :root {
-  --bg: #fafaf9;
+  --bg: #f8faf7;
   --surface: #ffffff;
-  --surface-2: #f4f4f2;
-  --border: #e4e4e0;
+  --surface-2: #edf5f0;
+  --border: #d9e8df;
   --fg: #18181b;
   --muted: #52525b;
   --accent: #0f766e;
   --accent-fg: #ffffff;
-  --accent-soft: #ccfbf1;
+  --accent-soft: #d9f5e9;
   --heat-0: #ebedf0;
   --heat-1: #99f6e4;
   --heat-2: #2dd4bf;
   --heat-3: #0d9488;
   --heat-4: #115e59;
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b0d10;
-    --surface: #12151a;
-    --surface-2: #181c22;
-    --border: #262b33;
-    --fg: #ececee;
-    --muted: #a1a1aa;
-    --accent: #2dd4bf;
-    --accent-fg: #042f2e;
-    --accent-soft: #134e4a;
-    --heat-0: #1b2027;
-    --heat-1: #134e4a;
-    --heat-2: #0f766e;
-    --heat-3: #14b8a6;
-    --heat-4: #5eead4;
-    color-scheme: dark;
-  }
 }
 
 @theme inline {

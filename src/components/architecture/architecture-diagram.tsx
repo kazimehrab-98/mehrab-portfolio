@@ -16,7 +16,6 @@ export function ArchitectureDiagram({ diagram, nodes }: { diagram: string; nodes
   const keys = Object.keys(nodes);
   const [active, setActive] = useState<string>(keys[0]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [dark, setDark] = useState(false);
   // Narrow containers (phones) get a top-to-bottom layout so labels stay readable instead of shrinking.
   const [compact, setCompact] = useState<boolean | null>(null);
 
@@ -26,14 +25,6 @@ export function ArchitectureDiagram({ diagram, nodes }: { diagram: string; nodes
     const ro = new ResizeObserver(([entry]) => setCompact(entry.contentRect.width < 560));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    setDark(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setDark(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   // Render with Mermaid (lazy-loaded — it's large and only needed here).
@@ -47,11 +38,11 @@ export function ArchitectureDiagram({ diagram, nodes }: { diagram: string; nodes
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
-          theme: dark ? "dark" : "neutral",
+          theme: "neutral",
           fontFamily: "var(--font-inter), ui-sans-serif, system-ui",
           flowchart: { curve: "basis", padding: 16 },
         });
-        const { svg } = await mermaid.render(`arch-${renderId}-${dark ? "d" : "l"}${compact ? "c" : "w"}`, source);
+        const { svg } = await mermaid.render(`arch-${renderId}-l${compact ? "c" : "w"}`, source);
         if (cancelled || !containerRef.current) return;
         containerRef.current.innerHTML = svg;
         const svgEl = containerRef.current.querySelector("svg");
@@ -66,7 +57,7 @@ export function ArchitectureDiagram({ diagram, nodes }: { diagram: string; nodes
     return () => {
       cancelled = true;
     };
-  }, [diagram, dark, compact, renderId]);
+  }, [diagram, compact, renderId]);
 
   // Wire SVG nodes to the inspector: click to select, highlight the active node.
   useEffect(() => {
