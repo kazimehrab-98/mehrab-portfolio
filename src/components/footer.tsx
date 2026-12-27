@@ -4,6 +4,8 @@ import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 export function Footer() {
   return (
     <MeadowRiseFooter
+      fontFamily="var(--font-sans)"
+      serifFamily="var(--font-sans)"
       name={site.name}
       brandHref="#main"
       heading="Build something *meaningful*\ntogether."
