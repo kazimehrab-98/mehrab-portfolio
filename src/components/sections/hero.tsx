@@ -30,7 +30,7 @@ export function Hero() {
           <span className="block text-muted">{site.role}</span>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-base text-muted sm:text-lg">{site.tagline}</p>
+        <p className="mt-6 max-w-2xl font-text text-base text-muted sm:text-lg">{site.tagline}</p>
 
         <ul aria-label="Core stack" className="mt-6 flex flex-wrap gap-2">
           {coreStack.map((s) => (

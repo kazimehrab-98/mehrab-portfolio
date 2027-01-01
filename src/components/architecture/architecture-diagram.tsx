@@ -113,7 +113,7 @@ export function ArchitectureDiagram({ diagram, nodes }: { diagram: string; nodes
           <div aria-live="polite" className="rounded-xl border border-border bg-surface-2 p-4">
             <p className="font-mono text-xs uppercase tracking-wider text-accent">Inspecting</p>
             <p className="mt-1 font-semibold">{info.label}</p>
-            <p className="mt-2 text-sm text-muted">{info.description}</p>
+            <p className="mt-2 font-text text-sm text-muted">{info.description}</p>
           </div>
         )}
       </div>

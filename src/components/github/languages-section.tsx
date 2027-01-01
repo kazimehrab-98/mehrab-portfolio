@@ -80,7 +80,7 @@ export async function LanguagesSection() {
                 className="block h-full rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent"
               >
                 <p className="font-mono text-sm font-medium text-accent">{repo.name}</p>
-                <p className="mt-2 text-sm text-muted">{repo.description ?? "No description yet."}</p>
+                <p className="mt-2 font-text text-sm text-muted">{repo.description ?? "No description yet."}</p>
                 <p className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted">
                   {repo.language ? (
                     <span className="flex items-center gap-1.5">

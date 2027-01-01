@@ -175,7 +175,7 @@ export default async function ProjectPage({ params }: Props) {
           Case study · {project.year}
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 text-base text-muted sm:text-lg">{project.summary}</p>
+        <p className="font-text mt-4 text-base text-muted sm:text-lg">{project.summary}</p>
         <p className="mt-3 text-sm text-muted">
           <span className="font-medium text-fg">Role:</span> {project.role}
         </p>

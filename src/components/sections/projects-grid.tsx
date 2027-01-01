@@ -66,7 +66,7 @@ export function ProjectsGrid() {
                 {p.title}
               </Link>
             </h3>
-            <p className="mt-2 flex-1 text-sm text-muted">{p.summary}</p>
+            <p className="mt-2 flex-1 font-text text-sm text-muted">{p.summary}</p>
             <ul aria-label="Tech stack" className="mt-5 flex flex-wrap gap-1.5">
               {p.stack.slice(0, 6).map((s) => (
                 <li key={s}>

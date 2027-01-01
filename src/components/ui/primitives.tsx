@@ -39,7 +39,7 @@ export function Section({
         <h2 id={`${id}-title`} className="text-2xl font-semibold tracking-tight sm:text-3xl">
           {title}
         </h2>
-        {description && <p className="mt-3 text-muted">{description}</p>}
+        {description && <p className="mt-3 font-text text-muted">{description}</p>}
       </header>
       {children}
     </section>

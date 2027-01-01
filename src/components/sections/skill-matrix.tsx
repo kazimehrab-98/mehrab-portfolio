@@ -15,7 +15,7 @@ export function SkillMatrix() {
         {skillMatrix.map((cat) => (
           <Card key={cat.title}>
             <h3 className="font-semibold">{cat.title}</h3>
-            <p className="mt-1 text-sm text-muted">{cat.description}</p>
+            <p className="mt-1 font-text text-sm text-muted">{cat.description}</p>
             {/* Tablet: two columns of skills per card so full-width cards don't waste space. */}
             <ul className="mt-4 grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1">
               {cat.skills.map((skill) => {
